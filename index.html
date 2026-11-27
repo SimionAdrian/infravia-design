@@ -24,16 +24,19 @@ header.bara{position:sticky;top:0;z-index:50;background:rgba(11,37,64,.94);backd
 .bara .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .sigla{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.06em}
 .sigla small{display:block;font-weight:400;letter-spacing:.02em;color:#9fc3d6;font-size:12px;margin-top:-3px}
-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;align-items:center}
+nav a{display:inline-flex;align-items:center}
 nav a{color:#dbe9f3;text-decoration:none;padding:9px 14px;border-radius:9px;font-size:15.5px;font-weight:500}
+nav a.acasa{display:inline-flex;align-items:center;gap:6px;color:#7fd6ff}
+nav li.ascuns{display:none}
 nav a:hover,nav a.activ{background:rgba(63,169,224,.18);color:#fff}
 .burger{display:none;background:none;border:0;color:#fff;padding:8px;cursor:pointer}
 @media (max-width:820px){
   .burger{display:block}
   nav{position:absolute;top:64px;left:0;right:0;background:var(--navy);display:none;border-bottom:1px solid rgba(255,255,255,.1)}
   nav.deschis{display:block}
-  nav ul{flex-direction:column;padding:10px 16px 16px}
-  nav a{display:block;padding:12px 14px}
+  nav ul{flex-direction:column;padding:10px 16px 16px;align-items:stretch}
+  nav a{display:flex !important;padding:12px 14px}
 }
 
 /* ---------- hero ---------- */
@@ -169,7 +172,7 @@ h2{font-size:clamp(28px,4vw,40px);margin:0;color:var(--navy);line-height:1.15}
 @keyframes apare{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .hero.pagina.activa{display:flex;align-items:center}
 .hero .wrap{width:100%}
-.inchide{position:sticky;top:76px;z-index:30;float:right;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:600;background:#fff;color:var(--navy);border:1.5px solid #c4d5e1;border-radius:999px;padding:8px 14px 8px 10px;cursor:pointer;box-shadow:var(--umbra);text-decoration:none}
+.inchide{position:relative;z-index:5;float:right;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:600;background:#fff;color:var(--navy);border:1.5px solid #c4d5e1;border-radius:999px;padding:8px 14px 8px 10px;cursor:pointer;box-shadow:var(--umbra);text-decoration:none}
 .inchide:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
 .inchide b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e8f0f6;color:var(--navy);font-size:17px;line-height:1}
 .inchide:hover b{background:var(--apa);color:#fff}
@@ -183,7 +186,7 @@ h2{font-size:clamp(28px,4vw,40px);margin:0;color:var(--navy);line-height:1.15}
 .dale b{display:block;font-size:17px;margin-top:8px}
 .dale span{display:block;font-size:13.5px;color:#a9c6da;margin-top:3px}
 @media (max-width:820px){.filtre{top:64px}}
-@media (max-width:640px){.inchide{font-size:0;padding:5px;gap:0;top:74px}.inchide b{width:34px;height:34px;font-size:22px}.titlu{padding-right:52px}}
+@media (max-width:640px){.inchide{font-size:0;padding:5px;gap:0}.inchide b{width:34px;height:34px;font-size:22px}.titlu{padding-right:52px}}
 footer{background:#071a2e;color:#7e9bb3;font-size:14px;padding:22px 0;text-align:center}
 .sus{position:fixed;right:18px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;background:var(--apa);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:var(--umbra);opacity:0;pointer-events:none;transition:opacity .2s}
 .sus.vizibil{opacity:1;pointer-events:auto}
@@ -202,6 +205,7 @@ footer{background:#071a2e;color:#7e9bb3;font-size:14px;padding:22px 0;text-align
     </button>
     <nav>
       <ul>
+        <li class="li-acasa"><a class="acasa" href="#acasa" title="Pagina principală"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Acasă</a></li>
         <li><a href="#despre">Descriere firmă</a></li>
         <li><a href="#servicii">Produse și servicii</a></li>
         <li><a href="#proiecte">Proiecte realizate</a></li>
@@ -417,7 +421,8 @@ function ruta(){
   let id=(location.hash||'#acasa').slice(1);
   if(!document.getElementById(id)||!document.getElementById(id).classList.contains('pagina')) id='acasa';
   pagini.forEach(p=>p.classList.toggle('activa',p.id===id));
-  linkuri.forEach(l=>l.classList.toggle('activ',l.getAttribute('href')==='#'+id));
+  linkuri.forEach(l=>l.classList.toggle('activ',l.getAttribute('href')==='#'+id&&id!=='acasa'));
+  document.querySelector('.li-acasa').classList.toggle('ascuns',id==='acasa');
   document.querySelector('nav').classList.remove('deschis');
   if(lb.classList.contains('deschis')) inchide();
   window.scrollTo(0,0);
