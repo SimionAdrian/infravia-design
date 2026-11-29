@@ -190,6 +190,31 @@ h2{font-size:clamp(28px,4vw,40px);margin:0;color:var(--navy);line-height:1.15}
 footer{background:#071a2e;color:#7e9bb3;font-size:14px;padding:22px 0;text-align:center}
 .sus{position:fixed;right:18px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;background:var(--apa);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:var(--umbra);opacity:0;pointer-events:none;transition:opacity .2s}
 .sus.vizibil{opacity:1;pointer-events:auto}
+
+/* === butoane 3D === */
+.btn.b3d{position:relative;border:0;letter-spacing:.01em;text-shadow:0 1px 1px rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s,filter .15s}
+.btn.b3d.plin{background:linear-gradient(180deg,#5cc0f2 0%,#2a9de0 45%,#1a7fc0 100%);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.12),0 6px 0 #0f5a8c,0 12px 20px -4px rgba(0,0,0,.55)}
+.btn.b3d.contur{background:linear-gradient(180deg,#ffffff 0%,#e6f1f8 55%,#c9dcea 100%);color:#0b2540;text-shadow:0 1px 0 rgba(255,255,255,.8);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.08),0 6px 0 #7f9db4,0 12px 20px -4px rgba(0,0,0,.55)}
+.btn.b3d:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn.b3d.plin:hover{background:linear-gradient(180deg,#5cc0f2 0%,#2a9de0 45%,#1a7fc0 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.12),0 8px 0 #0f5a8c,0 16px 24px -4px rgba(0,0,0,.55)}
+.btn.b3d.contur:hover{box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.08),0 8px 0 #7f9db4,0 16px 24px -4px rgba(0,0,0,.55)}
+.btn.b3d:active{transform:translateY(5px)}
+.btn.b3d.plin:active{box-shadow:inset 0 2px 4px rgba(0,0,0,.25),0 1px 0 #0f5a8c,0 3px 6px -2px rgba(0,0,0,.5)}
+.btn.b3d.contur:active{box-shadow:inset 0 2px 4px rgba(0,0,0,.15),0 1px 0 #7f9db4,0 3px 6px -2px rgba(0,0,0,.5)}
+
+/* === Proiecte realizate: fundal bleu pal + grila mai vizibila === */
+#proiecte.grila-hartie{background-color:#e3f1fb;
+  background-image:linear-gradient(rgba(31,143,208,.30) 1px,transparent 1px),linear-gradient(90deg,rgba(31,143,208,.30) 1px,transparent 1px),
+    linear-gradient(rgba(31,143,208,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(31,143,208,.13) 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,24px 24px,24px 24px;background-position:-1px -1px}
+#proiecte .filtre{background:linear-gradient(#e3f1fb 80%,transparent)}
+
+/* === capturi cu margine albastra groasa === */
+#proiecte .fig{border:4px solid var(--apa);border-radius:14px}
+#proiecte .fig:hover{border-color:#0f5a8c}
+#proiecte .fig .poza{border-bottom:3px solid var(--apa)}
 </style>
 </head>
 <body>
@@ -221,8 +246,8 @@ footer{background:#071a2e;color:#7e9bb3;font-size:14px;padding:22px 0;text-align
     <h1>INFRAVIA DESIGN<br><span>Sisteme GIS pentru apă și canalizare</span></h1>
     <p class="lead">Consultanță tehnică și inginerie, implementarea sistemelor GIS pentru operatorii de utilități publice, actualizare PUG și realizare PUZ.</p>
     <div class="butoane">
-      <a class="btn plin" href="#proiecte">Vezi proiectele realizate →</a>
-      <a class="btn contur" href="#contact">Contactează-ne</a>
+      <a class="btn plin b3d" href="#proiecte">Vezi proiectele realizate →</a>
+      <a class="btn contur b3d" href="#contact">Contactează-ne</a>
     </div>
     <div class="dale">
       <a href="#despre"><small>01</small><b>Descriere firmă</b><span>Cine suntem, clienți, PUG</span></a>
@@ -358,8 +383,8 @@ footer{background:#071a2e;color:#7e9bb3;font-size:14px;padding:22px 0;text-align
         <p><b>Cod CAEN:</b> 7112 – Activități de inginerie și consultanță tehnică</p>
         <p><b>Sediul social:</b> Târgoviște, județul Dâmbovița</p>
         <div class="butoane" style="margin-top:22px">
-          <a class="btn plin" href="mailto:ingsimionadrian@yahoo.com?subject=Solicitare%20ofert%C4%83%20INFRAVIA%20DESIGN">Cere o ofertă</a>
-          <a class="btn contur" href="tel:+40727323879">Sună acum</a>
+          <a class="btn plin b3d" href="mailto:ingsimionadrian@yahoo.com?subject=Solicitare%20ofert%C4%83%20INFRAVIA%20DESIGN">Cere o ofertă</a>
+          <a class="btn contur b3d" href="tel:+40727323879">Sună acum</a>
         </div>
       </div>
     </div>
