@@ -204,8 +204,8 @@ footer{background:#071a2e;color:#7e9bb3;font-size:14px;padding:22px 0;text-align
 .btn.b3d.plin:active{box-shadow:inset 0 2px 4px rgba(0,0,0,.25),0 1px 0 #0f5a8c,0 3px 6px -2px rgba(0,0,0,.5)}
 .btn.b3d.contur:active{box-shadow:inset 0 2px 4px rgba(0,0,0,.15),0 1px 0 #7f9db4,0 3px 6px -2px rgba(0,0,0,.5)}
 
-/* === Proiecte realizate: fundal bleu pal + grila mai vizibila === */
-#proiecte.grila-hartie{background-color:#e3f1fb;
+/* === Produse si servicii + Proiecte realizate: fundal bleu pal + grila mai vizibila === */
+.grila-bleu.grila-hartie{background-color:#e3f1fb;
   background-image:linear-gradient(rgba(31,143,208,.30) 1px,transparent 1px),linear-gradient(90deg,rgba(31,143,208,.30) 1px,transparent 1px),
     linear-gradient(rgba(31,143,208,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(31,143,208,.13) 1px,transparent 1px);
   background-size:96px 96px,96px 96px,24px 24px,24px 24px;background-position:-1px -1px}
@@ -317,7 +317,7 @@ footer{background:#071a2e;color:#7e9bb3;font-size:14px;padding:22px 0;text-align
   </div>
 </section>
 
-<section id="servicii" class="alb pagina">
+<section id="servicii" class="grila-hartie grila-bleu pagina">
   <div class="wrap"><a class="inchide" href="#acasa" title="Închide și revino la pagina principală"><b>×</b> Pagina principală</a>
     <div class="titlu"><span class="nr">02</span><h2>Produse și servicii</h2></div>
     <p class="sub">De la inventarul digital al rețelelor până la documentațiile de urbanism și formarea echipelor care le folosesc.</p>
@@ -356,7 +356,7 @@ footer{background:#071a2e;color:#7e9bb3;font-size:14px;padding:22px 0;text-align
   </div>
 </section>
 
-<section id="proiecte" class="grila-hartie pagina">
+<section id="proiecte" class="grila-hartie grila-bleu pagina">
   <div class="wrap"><a class="inchide" href="#acasa" title="Închide și revino la pagina principală"><b>×</b> Pagina principală</a>
     <div class="titlu"><span class="nr">03</span><h2>Proiecte realizate</h2></div>
     <p class="sub">Hărți GIS ale rețelelor de apă și canalizare, modele 3D și aplicații de publicare pe web, organizate pe localități. Apăsați pe o imagine pentru a o mări.</p>
@@ -418,7 +418,7 @@ PROIECTE.forEach((p,pi)=>{
     const idx=toate.length; toate.push({...im,loc:p.nume,id:p.id});
     const f=document.createElement('figure');f.className='fig';
     f.innerHTML='<div class="poza"><img loading="lazy" src="'+im.thumb+'" alt="'+im.cap+'"></div><figcaption>'+im.cap+'</figcaption>';
-    f.onclick=()=>deschide(idx);g.appendChild(f);
+    f.onclick=()=>deschide(idx,f);g.appendChild(f);
   });
   lista.appendChild(s);
 });
@@ -432,9 +432,26 @@ arata('toate');
 const lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbTxt=lb.querySelector('.txt');let k=0;
 function vizibile(){return toate.map((t,i)=>i).filter(i=>curent==='toate'||toate[i].id===curent);}
 function afis(){const t=toate[k];lbImg.src=t.src;lbImg.alt=t.cap;const v=vizibile();lbTxt.innerHTML=t.cap+'<small>'+t.loc+' · '+(v.indexOf(k)+1)+' / '+v.length+'</small>';}
-function deschide(i){k=i;afis();lb.classList.add('deschis');document.body.style.overflow='hidden';}
-function inchide(){lb.classList.remove('deschis');document.body.style.overflow='';}
-function pas(d){const v=vizibile();k=v[(v.indexOf(k)+d+v.length)%v.length];afis();}
+/* animatii la deschiderea capturilor */
+const EASE='cubic-bezier(.2,.8,.2,1)';let tok=0,figSursa=null;
+function cand(f){const t=++tok;lbImg.style.opacity=0;const g=()=>{if(t===tok){lbImg.style.opacity='';f();}};(lbImg.decode?lbImg.decode():Promise.resolve()).then(g,g);}
+function zboara(el,inv){const src=el&&el.querySelector('img');if(!src)return null;const a=src.getBoundingClientRect(),b=lbImg.getBoundingClientRect();if(!a.width||!b.width)return null;
+  const t='translate('+((a.left+a.width/2)-(b.left+b.width/2))+'px,'+((a.top+a.height/2)-(b.top+b.height/2))+'px) scale('+(a.width/b.width)+','+(a.height/b.height)+')';
+  const fr=[{transform:t,opacity:.7,borderRadius:'14px'},{transform:'none',opacity:1,borderRadius:'8px'}];
+  return lbImg.animate(inv?fr.reverse():fr,{duration:inv?320:520,easing:EASE});}
+function deschide(i,el){k=i;figSursa=el||null;afis();lb.classList.add('deschis');document.body.style.overflow='hidden';
+  lb.animate([{backgroundColor:'rgba(5,16,28,0)'},{backgroundColor:'rgba(5,16,28,.94)'}],{duration:400,easing:'ease-out'});
+  lb.querySelectorAll('button').forEach((b,j)=>b.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:350,delay:200+j*60,easing:EASE,fill:'backwards'}));
+  lbTxt.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:400,delay:300,easing:EASE,fill:'backwards'});
+  cand(()=>{if(!zboara(el,false))lbImg.animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],{duration:450,easing:EASE});});}
+function inchide(){if(!lb.classList.contains('deschis'))return;tok++;lbImg.style.opacity='';
+  const fig=document.querySelectorAll('.fig')[k]||figSursa;
+  if(!zboara(fig,true))lbImg.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.85)'}],{duration:250,easing:'ease-in'});
+  const a=lb.animate([{opacity:1},{opacity:0}],{duration:320,easing:'ease-in'});
+  a.onfinish=()=>{lb.classList.remove('deschis');document.body.style.overflow='';};}
+function pas(d){const v=vizibile();k=v[(v.indexOf(k)+d+v.length)%v.length];afis();
+  cand(()=>lbImg.animate([{opacity:0,transform:'translateX('+(d*80)+'px) scale(.96)'},{opacity:1,transform:'none'}],{duration:380,easing:EASE}));
+  lbTxt.animate([{opacity:0},{opacity:1}],{duration:300});}
 lb.querySelector('.x').onclick=inchide;lb.querySelector('.pr').onclick=e=>{e.stopPropagation();pas(-1)};lb.querySelector('.ur').onclick=e=>{e.stopPropagation();pas(1)};
 lb.onclick=e=>{if(e.target===lb)inchide();};
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('deschis'))return;if(e.key==='Escape')inchide();if(e.key==='ArrowLeft')pas(-1);if(e.key==='ArrowRight')pas(1);});
