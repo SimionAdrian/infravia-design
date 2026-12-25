@@ -291,6 +291,23 @@ h3 .derulare{margin-left:10px;font-size:13px}
 .hero .wrap{padding-top:22px !important}
 .hero .eticheta{text-transform:none;letter-spacing:.04em;font-size:15px;font-weight:600}
 .lista-servicii li.lat{column-span:all;-webkit-column-span:all;margin-top:4px}
+/* === fereastra Suna acum (calculator) === */
+.tel-modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(5,16,28,0);transition:background .25s}
+.tel-modal.vizibil{background:rgba(5,16,28,.72)}
+.tel-modal[hidden]{display:none}
+.tel-card{position:relative;width:min(440px,100%);background:#fff;color:var(--navy);border-radius:20px;padding:28px 28px 22px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border:4px solid var(--apa);transform:translateY(18px) scale(.96);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.tel-modal.vizibil .tel-card{transform:none;opacity:1}
+.tel-card small{font:600 13px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.tel-card h3{margin:8px 0 14px;font-size:38px;letter-spacing:.02em}
+.tel-card h3 a{color:var(--navy);text-decoration:none}
+.tel-qr{display:flex;align-items:center;gap:16px;text-align:left;background:#eef6fc;border-radius:14px;padding:12px}
+.tel-qr .qr{width:130px;height:130px;flex:none;border-radius:8px}
+.tel-qr p{margin:0;font-size:14.5px;line-height:1.45;color:#2b4a68}
+.tel-act{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.tel-act .btn.b3d{padding:14px 18px !important;font-size:15px}
+.tel-nota{margin:14px 0 0;font-size:12.5px;color:#6b8197;line-height:1.4}
+.tel-x{position:absolute;right:12px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:#eef3f8;color:var(--navy);font-size:22px;line-height:1;cursor:pointer}
+.tel-x:hover{background:#dde8f2}
 </style>
 </head>
 <body>
@@ -509,7 +526,7 @@ h3 .derulare{margin-left:10px;font-size:13px}
         <p><b>Sediul social:</b> Târgoviște, județul Dâmbovița</p>
         <div class="butoane" style="margin-top:22px">
           <a class="btn plin b3d" href="mailto:ingsimionadrian@yahoo.com?subject=Solicitare%20ofert%C4%83%20INFRAVIA%20DESIGN">Cere o ofertă</a>
-          <a class="btn contur b3d" href="tel:+40727323879">Sună acum</a>
+          <a class="btn contur b3d" href="tel:+40727323879">Sună acum: 0727 323 879</a>
         </div>
       </div>
     </div>
@@ -599,6 +616,34 @@ window.addEventListener('hashchange',ruta); ruta();
 window.addEventListener('scroll',()=>sus.classList.toggle('vizibil',scrollY>600),{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.classList.contains('deschis')&&location.hash&&location.hash!=='#acasa')location.hash='#acasa';});
 sus.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});
+</script>
+
+<div id="tel-modal" class="tel-modal" hidden>
+  <div class="tel-card" role="dialog" aria-modal="true" aria-labelledby="tel-titlu">
+    <button class="tel-x" type="button" aria-label="Închide">×</button>
+    <small>Sunați-ne direct</small>
+    <h3 id="tel-titlu"><a href="tel:+40727323879">0727 323 879</a></h3>
+    <div class="tel-qr"><svg class="qr" viewBox="0 0 29 29" width="145" height="145"><g><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#0b2540" d="M2 2.5h7m1 0h2m1 0h2m1 0h3m1 0h7m-25 1h1m5 0h1m1 0h3m1 0h3m3 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m4 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h1m2 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m4 0h2m3 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-15 1h1m1 0h1m1 0h1m-14 1h1m4 0h4m1 0h1m4 0h2m5 0h2m-24 1h2m1 0h2m1 0h1m4 0h2m1 0h3m2 0h2m-21 1h1m1 0h1m1 0h2m6 0h6m1 0h2m1 0h2m-23 1h2m3 0h1m2 0h1m2 0h1m1 0h3m5 0h2m-24 1h1m3 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-25 1h3m2 0h1m1 0h2m3 0h2m1 0h1m1 0h1m4 0h1m-23 1h1m1 0h2m1 0h2m2 0h2m2 0h3m2 0h7m-25 1h1m2 0h1m3 0h1m1 0h4m3 0h2m1 0h2m1 0h1m1 0h1m-25 1h1m1 0h10m4 0h9m-17 1h2m1 0h6m3 0h1m1 0h2m-24 1h7m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m2 0h2m3 0h1m1 0h1m3 0h1m3 0h1m-25 1h1m1 0h3m1 0h1m2 0h2m3 0h7m1 0h1m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h1m2 0h2m1 0h4m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m3 0h1m2 0h1m-25 1h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1m-25 1h7m2 0h2m1 0h2m1 0h3m1 0h2m3 0h1"/></g></svg><p>Scanați codul cu camera telefonului și apelul pornește imediat.</p></div>
+    <div class="tel-act">
+      <button type="button" class="btn plin b3d tel-copiaza">Copiază numărul</button>
+      <a class="btn contur b3d" href="tel:+40727323879">Apelează din calculator</a>
+    </div>
+    <p class="tel-nota">„Apelează din calculator” funcționează doar dacă aveți o aplicație de apeluri configurată (de ex. Phone Link, Teams, Skype).</p>
+  </div>
+</div>
+<script>
+(function(){
+  const m=document.getElementById('tel-modal'),mobil=window.matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  if(mobil)return; /* pe telefon linkul tel: suna direct */
+  const deschide=e=>{e.preventDefault();m.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('vizibil')));};
+  const inchide=()=>{m.classList.remove('vizibil');setTimeout(()=>m.hidden=true,250);};
+  document.querySelectorAll('a[href^="tel:"]').forEach(a=>{if(!m.contains(a))a.addEventListener('click',deschide);});
+  m.querySelector('.tel-x').onclick=inchide;
+  m.addEventListener('click',e=>{if(e.target===m)inchide();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)inchide();});
+  const b=m.querySelector('.tel-copiaza');
+  b.onclick=()=>{const t='0727 323 879';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='✓ Număr copiat';setTimeout(()=>b.textContent='Copiază numărul',2200);}).catch(()=>{b.textContent=t;});};
+})();
 </script>
 </body>
 </html>
