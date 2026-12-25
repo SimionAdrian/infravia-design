@@ -248,21 +248,29 @@ h3 .derulare{margin-left:10px;font-size:13px}
 .derulare.pe-poza{position:absolute;left:10px;top:10px;z-index:2;box-shadow:0 4px 10px -2px rgba(0,0,0,.35)}
 .chips li .derulare{margin-left:6px;font-size:11px;padding:3px 8px 3px 6px}
 
-/* === fundal prima pagina: capturi 3D, afisate pe rand === */
+/* === fundal prima pagina: 5 capturi 3D, pe rand, 7 s fiecare, luminozitate egala === */
 .hero::before{display:none}
-.hero-fundal{position:absolute;inset:0;background:#081a2e;overflow:hidden}
-.hf-panou{position:absolute;inset:0;opacity:0;animation:hfRand 28s linear infinite both}
-.hf-panou img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:saturate(1.1) contrast(1.05)}
+.hero::after{display:none}
+.hero-fundal{position:absolute;inset:0;background:#1b3550;overflow:hidden}
+.hf-panou{position:absolute;inset:0;opacity:0;animation:hfRand 35s linear infinite both}
+.hf-panou img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
 .hf-panou:nth-child(1){animation-delay:-1.4s}
 .hf-panou:nth-child(2){animation-delay:5.6s}
 .hf-panou:nth-child(3){animation-delay:12.6s}
 .hf-panou:nth-child(4){animation-delay:19.6s}
+.hf-panou:nth-child(5){animation-delay:26.6s}
 @keyframes hfRand{
   0%{opacity:0;transform:scale(1.04)}
-  5%{opacity:1}
-  25%{opacity:1}
-  31%{opacity:0;transform:scale(1.14)}
+  4%{opacity:1}
+  20%{opacity:1}
+  24%{opacity:0;transform:scale(1.14)}
   100%{opacity:0;transform:scale(1.14)}}
+/* text lizibil fara intunecarea fundalului */
+.hero .wrap p,.hero .wrap h1 span:not(.aur3d),.hero .eticheta,.hero .cifre b,.hero .cifre span{text-shadow:0 0 3px rgba(6,20,36,.95),0 1px 2px rgba(6,20,36,.95),0 0 14px rgba(6,20,36,.8)}
+.hero .dale a{background:rgba(8,26,46,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.hero .eticheta{background:rgba(8,26,46,.55)}
+.hero .cifre span{color:#d6e8f5}
+.hero p.lead{display:inline-block;background:rgba(8,26,46,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:10px 16px;border-radius:12px;text-shadow:none !important;color:#eaf4fb}
 </style>
 </head>
 <body>
@@ -290,7 +298,7 @@ h3 .derulare{margin-left:10px;font-size:13px}
 </header>
 
 <section class="hero pagina" id="acasa" style="padding:0">
-  <div class="hero-fundal"><div class="hf-panou"><img src="img/fundal/fundal-1.jpg" alt="" aria-hidden="true"></div><div class="hf-panou"><img src="img/fundal/fundal-2.jpg" alt="" aria-hidden="true"></div><div class="hf-panou"><img src="img/fundal/fundal-3.jpg" alt="" aria-hidden="true"></div><div class="hf-panou"><img src="img/fundal/fundal-4.jpg" alt="" aria-hidden="true"></div></div>
+  <div class="hero-fundal"><div class="hf-panou"><img src="img/fundal/fundal-1.jpg" alt="" aria-hidden="true"></div><div class="hf-panou"><img src="img/fundal/fundal-2.jpg" alt="" aria-hidden="true"></div><div class="hf-panou"><img src="img/fundal/fundal-3.jpg" alt="" aria-hidden="true"></div><div class="hf-panou"><img src="img/fundal/fundal-4.jpg" alt="" aria-hidden="true"></div><div class="hf-panou"><img src="img/fundal/fundal-5.jpg" alt="" aria-hidden="true"></div></div>
   <div class="wrap">
     <span class="eticheta">● Din 2011 · Târgoviște</span>
     <h1><span class="aur3d">INFRAVIA DESIGN</span><br><span>Sisteme GIS pentru apă și canalizare</span></h1>
